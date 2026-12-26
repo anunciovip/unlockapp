@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GSM CRISTIAN - Desbloqueo Samsung KG</title>
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <!-- Iconos oficiales FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
@@ -148,7 +148,7 @@
             color: var(--gold); font-weight: bold;
         }
 
-        /* ====== TARJETAS CON BORDE DE COLORES FINO E INTENSIDAD SUAVE ====== */
+        /* ====== TARJETAS CON BORDE DE COLORES FINO, SUAVE Y LENTO ====== */
         .step {
             position: relative;
             display: flex;
@@ -162,12 +162,12 @@
             z-index: 1;
             overflow: hidden;
             border: 1px solid rgba(0, 255, 136, 0.15);
-            box-shadow: 0 0 20px rgba(0, 255, 136, 0.06);
+            box-shadow: 0 0 18px rgba(0, 255, 136, 0.05);
         }
 
         .step:hover {
             transform: translateY(-2px);
-            box-shadow: 0 0 28px rgba(0, 229, 255, 0.14);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.12);
         }
 
         .step::before {
@@ -185,7 +185,7 @@
                 #0066ff
             );
             background-size: 300% 100%;
-            animation: borderFlow 4.5s linear infinite;
+            animation: borderFlow 5.5s linear infinite; /* más suave y lento */
             -webkit-mask: 
                 linear-gradient(#000 0 0) content-box, 
                 linear-gradient(#000 0 0);
@@ -193,8 +193,8 @@
             mask-composite: exclude;
             pointer-events: none;
             z-index: 2;
-            opacity: 0.65; /* intensidad suave */
-            filter: drop-shadow(0 0 2px rgba(0, 255, 136, 0.25));
+            opacity: 0.55; /* intensidad bajita */
+            filter: drop-shadow(0 0 1.5px rgba(0, 255, 136, 0.2));
         }
 
         .step::after {
@@ -402,7 +402,6 @@
             margin-top: 10px;
         }
 
-        /* Iconos oficiales de marca */
         .fa-whatsapp { color: #25D366; }
         .fa-bitcoin, .fa-binance { color: #F0B90B; }
         .fa-google-play { color: #00ff88; }
@@ -622,7 +621,6 @@
     </div>
 
     <script>
-        /* ====== PROXY CONECTADO A CLOUDFLARE WORKER ====== */
         const PROXY_URL = "https://proxy-kg.christianr700.workers.dev";
 
         function toggleMenu() {
@@ -684,7 +682,7 @@
             try {
                 const response = await fetch(PROXY_URL, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { "Content-Type": "text/plain" },
                     body: JSON.stringify({ code: codeInput })
                 });
 
